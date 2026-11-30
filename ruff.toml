@@ -23,3 +23,7 @@ lint.ignore = [
     # ignore flake8-print since we support/expect printing
     'T20',
 ]
+
+[lint.flake8-copyright]
+notice-rgx = '(?m)^# SPDX-License-Identifier: BSD-2-Clause\r?\n# Copyright nfsn-ddns Contributors\r?$'
+min-file-size = 1
