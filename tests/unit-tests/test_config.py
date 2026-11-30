@@ -9,9 +9,7 @@ from typing import TYPE_CHECKING
 import os
 
 if TYPE_CHECKING:
-    from typing import TypeVar
-
-    T = TypeVar('T', bound='NfsnDdnsTestCase')
+    from typing import Self
 
 
 class MockedArgs(dict):
@@ -27,7 +25,7 @@ class MockedArgs(dict):
 
 class TestConfiguration(NfsnDdnsTestCase):
     @classmethod
-    def setUpClass(cls: type[T]) -> None:
+    def setUpClass(cls: type[Self]) -> None:
         test_dir = Path(__file__).parent
         cls.dataset = test_dir / 'assets'
 

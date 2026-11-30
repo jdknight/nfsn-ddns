@@ -9,14 +9,12 @@ from tests import NfsnDdnsTestCase
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from typing import TypeVar
-
-    T = TypeVar('T', bound='NfsnDdnsTestCase')
+    from typing import Self
 
 
 class TestMyIpCmd(NfsnDdnsTestCase):
     @classmethod
-    def setUpClass(cls: type[T]) -> None:
+    def setUpClass(cls: type[Self]) -> None:
         test_dir = Path(__file__).parent
         cls.assets = test_dir / 'assets'
 
