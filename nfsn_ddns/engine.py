@@ -2,8 +2,8 @@
 # Copyright nfsn-ddns Contributors
 
 from __future__ import annotations
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 from enum import IntEnum
 from nfsn_ddns.auth import NfsnAuth
 from nfsn_ddns.config import Config
@@ -139,7 +139,7 @@ def engine(args: Namespace) -> int:
         return EngineState.BAD_CONFIG
 
     # acquire the current timestamp for cache checks (and debug prints)
-    datetime_now = datetime.now(tz=timezone.utc)
+    datetime_now = datetime.now(tz=UTC)
 
     # verbose print timestamp for logs which may not have dates
     debug_timestamp = datetime_now.strftime('%Y-%m-%d %H:%M:%S %Z')
@@ -162,7 +162,7 @@ def engine(args: Namespace) -> int:
                 # consider it stale
                 verbose(f'checking if cache file is stale: {found_cache_file}')
                 mtime = found_cache_file.stat().st_mtime
-                modified_dt = datetime.fromtimestamp(mtime, tz=timezone.utc)
+                modified_dt = datetime.fromtimestamp(mtime, tz=UTC)
                 duration = datetime_now - modified_dt
                 stale = duration.days >= cache_days
 
