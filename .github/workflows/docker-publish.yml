@@ -10,7 +10,7 @@ name: Docker
 
 on:
   schedule:
-    - cron: '34 2 * * *'
+    - cron: '34 2 1 * *'
   push:
     branches: [ "main" ]
     # Publish semver tags as releases.
