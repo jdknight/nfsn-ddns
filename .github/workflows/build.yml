@@ -11,6 +11,7 @@ on:
       - '.github/workflows/build.yml'
       - 'nfsn_ddns/**'
       - 'tests/**'
+      - '.esspdxignore'
       - 'pyproject.toml'
       - 'requirements_dev.txt'
       - 'requirements_types.txt'
@@ -24,6 +25,7 @@ on:
       - 'releng/**'
       - 'nfsn_ddns/**'
       - 'tests/**'
+      - '.esspdxignore'
       - 'pyproject.toml'
       - 'requirements_dev.txt'
       - 'requirements_types.txt'
@@ -50,6 +52,7 @@ jobs:
             - { os:  ubuntu-latest, img: "python:3.14-slim",         toxenv:   mypy, cache: ~/.cache/pip }
             - { os:  ubuntu-latest, img: "python:3.14-slim",         toxenv:   ruff, cache: ~/.cache/pip }
             - { os:  ubuntu-latest, img: "python:3.14-slim",         toxenv: pylint, cache: ~/.cache/pip }
+            - { os:  ubuntu-latest, img: "python:3.14-slim",         toxenv:   spdx, cache: ~/.cache/pip }
 
     steps:
     - uses: actions/checkout@v6
