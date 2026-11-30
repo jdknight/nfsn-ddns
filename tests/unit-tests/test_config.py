@@ -13,13 +13,13 @@ if TYPE_CHECKING:
 
 
 class MockedArgs(dict):
-    def __getattr__(self, name: str) -> None | str:
+    def __getattr__(self, name: str) -> str | None:
         if name in self:
             return self[name]
 
         return None
 
-    def __setattr__(self, name: str, value: None | str) -> None:
+    def __setattr__(self, name: str, value: str | None) -> None:
         self[name] = value
 
 

@@ -13,7 +13,7 @@ import random
 import requests
 
 
-def fetch_myipv4(endpoints: None | str | list[str] = None,
+def fetch_myipv4(endpoints: str | list[str] | None = None,
         timeout: int = 3) -> str:
     """
     query for the external ipv4 address for this instance
@@ -31,7 +31,7 @@ def fetch_myipv4(endpoints: None | str | list[str] = None,
     return _fetch(ipaddress.IPv4Address, endpoints=endpoints, timeout=timeout)
 
 
-def fetch_myipv6(endpoints: None | str | list[str] = None,
+def fetch_myipv6(endpoints: str | list[str] | None = None,
         timeout: int = 3) -> str:
     """
     query for the external ipv6 address for this instance
@@ -50,7 +50,7 @@ def fetch_myipv6(endpoints: None | str | list[str] = None,
 
 
 def _fetch(type_: type[ipaddress.IPv4Address | ipaddress.IPv6Address],
-        endpoints: None | str | list[str] = None,
+        endpoints: str | list[str] | None = None,
         timeout: int = 3) -> str:
     """
     query for the external ip address for this instance
